@@ -86,22 +86,23 @@ BASE_CSS = """
 
 body {
   font-family: 'Inter', 'Arial', sans-serif;
-  background: #0f0808;
-  color: #f0e8e8;
+  background: #0d0d12;
+  color: #f0f0f5;
   -webkit-font-smoothing: antialiased;
 }
 
 :root {
-  --bg:     #0f0808;
-  --panel:  #120909;
-  --card:   #1a1010;
-  --card2:  #1a1212;
-  --border: rgba(180,0,0,.15);
-  --red:    #cc1111;
-  --pink:   #cc1111;
-  --green:  #44aa66;
-  --gray:   #7a5555;
-  --gray2:  #2a1818;
+  --bg:     #0d0d12;
+  --panel:  #111118;
+  --card:   #181824;
+  --card2:  #1c1c2a;
+  --border: rgba(140,120,220,.13);
+  --red:    #e91e8c;
+  --pink:   #e91e8c;
+  --blue:   #4fc3f7;
+  --green:  #2ecc71;
+  --gray:   #7878a0;
+  --gray2:  #1e1e30;
   --gold:   #d4af37;
   --silver: #9aa0bb;
   --bronze: #aa6c32;
@@ -335,8 +336,8 @@ def profile_html(
         p = min(pct_raw / max(mx, 0.001), 1.0)
         w = int(p * 100)
         tier = "High" if p >= 0.7 else ("Med" if p >= 0.4 else "Low")
-        tc   = "#2ecc71" if tier == "High" else ("#f1c40f" if tier == "Med" else "#c82828")
-        bc   = "#2ecc71" if p >= 0.5 else "#c82828"
+        tc   = "#2ecc71" if tier == "High" else ("#f1c40f" if tier == "Med" else "#e91e8c")
+        bc   = "#e91e8c"
         return f"""
         <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
@@ -378,7 +379,7 @@ def profile_html(
         total_wr = round(total_w / max(total_g, 1) * 100)
         wr_deg = int(total_wr / 100 * 314.15)
         wr_rem = 314.15 - wr_deg
-        wr_clr = "#2ecc71" if total_wr >= 50 else "#c82828"
+        wr_clr = "#2ecc71" if total_wr >= 50 else "#e91e8c"
 
         small_maps = ""
         for m in map_list[:6]:
@@ -388,7 +389,7 @@ def profile_html(
             mg = mw + ml
             mwr = round(mw / max(mg, 1) * 100)
             mkd = m.get("kd", 0.0)
-            mc = "#2ecc71" if mwr >= 50 else "#c82828"
+            mc = "#2ecc71" if mwr >= 50 else "#e91e8c"
             ms_from, ms_to, ms_acc = _map_style(mn)
             small_maps += f"""
             <div style="background:linear-gradient(135deg,{ms_from},{ms_to});border:1px solid {ms_acc}44;
@@ -398,7 +399,7 @@ def profile_html(
               <div style="position:relative;z-index:1;">
                 <div style="font-size:12px;font-weight:700;margin-bottom:5px;color:{ms_acc};">{mn}</div>
                 <div style="font-size:11px;color:rgba(255,255,255,.6);margin-bottom:2px;">
-                  <span style="color:#2ecc71;">W = {mw}</span> &nbsp; <span style="color:#c82828;">L = {ml}</span>
+                  <span style="color:#2ecc71;">W = {mw}</span> &nbsp; <span style="color:#e91e8c;">L = {ml}</span>
                 </div>
                 <div style="font-size:11px;color:rgba(255,255,255,.5);">K/D = {mkd:.2f} &nbsp; W/R = <span style="color:{mc};">{mwr}%</span></div>
               </div>
@@ -410,11 +411,11 @@ def profile_html(
           <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;
                       padding:14px;display:flex;align-items:center;gap:14px;min-width:190px;">
             <svg width="80" height="80" viewBox="0 0 80 80">
-              <circle cx="40" cy="40" r="34" fill="none" stroke="#2a272a" stroke-width="8"/>
-              <circle cx="40" cy="40" r="34" fill="none" stroke="#c82828" stroke-width="8"
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#1c1c2e" stroke-width="8"/>
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#4fc3f7" stroke-width="8"
                 stroke-dasharray="{wr_rem:.1f} {wr_deg:.1f}"
                 stroke-dashoffset="0" transform="rotate(-90 40 40)" stroke-linecap="round"/>
-              <circle cx="40" cy="40" r="34" fill="none" stroke="{wr_clr}" stroke-width="8"
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#e91e8c" stroke-width="8"
                 stroke-dasharray="{wr_deg:.1f} {wr_rem:.1f}"
                 stroke-dashoffset="{wr_rem:.1f}" transform="rotate(-90 40 40)" stroke-linecap="round"/>
               <text x="40" y="36" text-anchor="middle" fill="#f0f0f2" font-size="14" font-weight="800" font-family="Arial">{total_wr}%</text>
@@ -422,7 +423,7 @@ def profile_html(
             </svg>
             <div>
               <div style="font-size:12px;color:var(--gray);">W = <span style="color:#2ecc71;">{total_w}</span></div>
-              <div style="font-size:12px;color:var(--gray);">L = <span style="color:#c82828;">{total_g - total_w}</span></div>
+              <div style="font-size:12px;color:var(--gray);">L = <span style="color:#e91e8c;">{total_g - total_w}</span></div>
             </div>
           </div>
 
@@ -434,7 +435,7 @@ def profile_html(
             <div style="font-size:12px;color:var(--gray);margin-bottom:4px;">Лучшая карта</div>
             <div style="font-size:20px;font-weight:800;">{bmap}</div>
             <div style="font-size:12px;color:var(--gray);margin-top:4px;">
-              W = <span style="color:#2ecc71;">{bw}</span> &nbsp; L = <span style="color:#c82828;">{bl}</span>
+              W = <span style="color:#2ecc71;">{bw}</span> &nbsp; L = <span style="color:#e91e8c;">{bl}</span>
             </div>
             <div style="font-size:12px;color:var(--gray);">K/D = {bkd:.2f} &nbsp;&nbsp; W/R = <span style="color:#2ecc71;">{bwr}%</span></div>
           </div>
@@ -463,8 +464,8 @@ def profile_html(
             won = item.get("won", False) if isinstance(item, dict) else bool(item)
             label = "W" if won else "L"
             bg = "#1a3a24" if won else "#3a1a1a"
-            border = "#2ecc71" if won else "#c82828"
-            color = "#2ecc71" if won else "#c82828"
+            border = "#2ecc71" if won else "#e91e8c"
+            color = "#2ecc71" if won else "#e91e8c"
             recent_html += (
                 f'<div style="width:28px;height:28px;border-radius:5px;background:{bg};'
                 f'border:1px solid {border};display:flex;align-items:center;justify-content:center;'
@@ -621,44 +622,45 @@ def profile_html(
   </div>
 </div>"""
     else:
-        # ── DEFAULT RED-BLACK BANNER ──
+        # ── DEFAULT DARK GAMING BANNER ──
         header_html = f"""
 <!-- ── HEADER BANNER ── -->
 <div style="position:relative;overflow:hidden;min-height:148px;
-            background:linear-gradient(110deg,#130505 0%,#1a0808 45%,#200a0a 100%);
-            border-bottom:2px solid #cc1111;">
+            background:linear-gradient(110deg,#0a0a14 0%,#0e0e1c 45%,#0b0b18 100%);
+            border-bottom:2px solid #e91e8c;">
   <!-- diagonal texture -->
   <div style="position:absolute;inset:0;pointer-events:none;
     background-image:repeating-linear-gradient(-68deg,
-      transparent,transparent 28px,rgba(180,0,0,.022) 28px,rgba(180,0,0,.022) 29px);"></div>
-  <!-- red glow left -->
+      transparent,transparent 28px,rgba(233,30,140,.018) 28px,rgba(233,30,140,.018) 29px);"></div>
+  <!-- pink glow left -->
   <div style="position:absolute;left:0;top:0;bottom:0;width:160px;pointer-events:none;
-    background:radial-gradient(ellipse 90% 140% at 0% 50%,rgba(180,0,0,.13) 0%,transparent 100%);"></div>
-  <!-- red glow right -->
+    background:radial-gradient(ellipse 90% 140% at 0% 50%,rgba(233,30,140,.10) 0%,transparent 100%);"></div>
+  <!-- cyan glow right -->
   <div style="position:absolute;right:0;top:0;bottom:0;width:240px;pointer-events:none;
-    background:radial-gradient(ellipse 100% 130% at 100% 50%,rgba(140,0,0,.09) 0%,transparent 100%);"></div>
+    background:radial-gradient(ellipse 100% 130% at 100% 50%,rgba(79,195,247,.06) 0%,transparent 100%);"></div>
   <!-- large faded ELO number -->
   <div style="position:absolute;right:14px;top:50%;transform:translateY(-50%);
     font-size:150px;font-weight:900;line-height:1;letter-spacing:-6px;
-    color:rgba(180,0,0,.06);user-select:none;pointer-events:none;font-style:italic;">{elo}</div>
-  <!-- left red accent bar -->
-  <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#cc1111;"></div>
+    color:rgba(233,30,140,.05);user-select:none;pointer-events:none;font-style:italic;">{elo}</div>
+  <!-- left pink accent bar -->
+  <div style="position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,#4fc3f7,#e91e8c);"></div>
   <div style="position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:22px 175px 18px 22px;">
     {av_html}
     <div>
       <div style="font-size:11px;color:var(--gray);font-weight:600;letter-spacing:.5px;margin-bottom:2px;">#: {game_id or user_id}</div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div style="font-size:36px;font-weight:900;line-height:1;letter-spacing:-.5px;color:#f5e8e8;">{username}</div>
+        <div style="font-size:36px;font-weight:900;line-height:1;letter-spacing:-.5px;color:#f0f0f5;">{username}</div>
         {inline_icons}
       </div>
       <div style="font-size:12px;color:var(--gray);margin-top:3px;">ID: {user_id or game_id}</div>
-      <div style="width:52px;height:3px;background:#cc1111;margin:8px 0 6px;border-radius:2px;"></div>
+      <div style="width:52px;height:3px;background:linear-gradient(90deg,#4fc3f7,#e91e8c);margin:8px 0 6px;border-radius:2px;"></div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;">{badges}</div>
     </div>
     <!-- ELO pill -->
     <div style="position:absolute;right:14px;top:50%;transform:translateY(-50%);text-align:center;z-index:3;">
-      <div style="background:linear-gradient(135deg,#aa0000,#cc1111);color:#fff;border-radius:10px;
-                  padding:8px 18px;box-shadow:0 4px 18px rgba(180,0,0,.45);">
+      <div style="background:linear-gradient(135deg,#b5156c,#e91e8c);color:#fff;border-radius:10px;
+                  padding:8px 18px;box-shadow:0 4px 18px rgba(233,30,140,.40);">
         <div style="font-size:9px;font-weight:700;letter-spacing:1px;opacity:.8;margin-bottom:1px;">ELO</div>
         <div style="font-size:24px;font-weight:900;line-height:1;">{elo}</div>
       </div>
@@ -717,8 +719,8 @@ body {{ width:1060px; background:var(--bg); padding:0; {bg_body_extra} }}
     <!-- STATISTIC -->
     <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 16px rgba(0,0,0,.35);">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-        <div style="width:4px;height:18px;background:#cc1111;border-radius:2px;flex-shrink:0;"></div>
-        <div style="font-size:15px;font-weight:700;color:#f0e8e8;">Statistic</div>
+        <div style="width:4px;height:18px;background:#e91e8c;border-radius:2px;flex-shrink:0;"></div>
+        <div style="font-size:15px;font-weight:700;color:#f0f0f5;">Statistic</div>
       </div>
       <div style="height:1px;background:var(--border);margin-bottom:12px;"></div>
 
@@ -729,7 +731,7 @@ body {{ width:1060px; background:var(--bg); padding:0; {bg_body_extra} }}
                     padding:12px 14px;display:flex;align-items:center;gap:14px;min-width:210px;">
           <div style="position:relative;width:72px;height:72px;flex-shrink:0;">
             <svg width="72" height="72" viewBox="0 0 72 72" style="transform:rotate(-220deg);">
-              <circle cx="36" cy="36" r="30" fill="none" stroke="#1a0a0a" stroke-width="7"
+              <circle cx="36" cy="36" r="30" fill="none" stroke="#1c1c2e" stroke-width="7"
                 stroke-dasharray="188.5" stroke-dashoffset="0" stroke-linecap="round"/>
               <circle cx="36" cy="36" r="30" fill="none"
                 stroke="url(#kd_grad)" stroke-width="7"
@@ -738,22 +740,22 @@ body {{ width:1060px; background:var(--bg); padding:0; {bg_body_extra} }}
                 stroke-linecap="round"/>
               <defs>
                 <linearGradient id="kd_grad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#aa0000"/>
-                  <stop offset="100%" stop-color="#ff4444"/>
+                  <stop offset="0%" stop-color="#4fc3f7"/>
+                  <stop offset="100%" stop-color="#e91e8c"/>
                 </linearGradient>
               </defs>
             </svg>
             <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
                         font-size:15px;font-weight:800;">{kd:.2f}</div>
             <div style="position:absolute;top:-2px;left:50%;transform:translateX(-50%);
-                        width:8px;height:8px;border-radius:50%;background:#cc1111;"></div>
+                        width:8px;height:8px;border-radius:50%;background:#e91e8c;"></div>
           </div>
           <div>
             <div style="font-size:12px;color:var(--gray);margin-bottom:6px;">Kill/Deaths</div>
             <div style="font-size:15px;font-weight:700;">
-              <span style="color:var(--gray);">K = </span><span style="color:#cc4444;">{kills}</span>
+              <span style="color:var(--gray);">K = </span><span style="color:#4fc3f7;">{kills}</span>
               &nbsp;&nbsp;
-              <span style="color:var(--gray);">D = </span><span style="color:#886666;">{deaths}</span>
+              <span style="color:var(--gray);">D = </span><span style="color:#e91e8c;">{deaths}</span>
             </div>
           </div>
         </div>
@@ -767,8 +769,8 @@ body {{ width:1060px; background:var(--bg); padding:0; {bg_body_extra} }}
     <!-- MAP STATISTIC -->
     <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;flex:1;box-shadow:0 2px 16px rgba(0,0,0,.35);">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-        <div style="width:4px;height:18px;background:#cc1111;border-radius:2px;flex-shrink:0;"></div>
-        <div style="font-size:15px;font-weight:700;color:#f0e8e8;">Map Statistic</div>
+        <div style="width:4px;height:18px;background:#e91e8c;border-radius:2px;flex-shrink:0;"></div>
+        <div style="font-size:15px;font-weight:700;color:#f0f0f5;">Map Statistic</div>
       </div>
       <div style="height:1px;background:var(--border);margin-bottom:12px;"></div>
       {map_section}
@@ -827,8 +829,8 @@ body {{ width:1060px; background:var(--bg); padding:0; {bg_body_extra} }}
     <!-- Recent Matches -->
     <div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;flex:1;box-shadow:0 2px 16px rgba(0,0,0,.35);">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-        <div style="width:4px;height:16px;background:#cc1111;border-radius:2px;flex-shrink:0;"></div>
-        <div style="font-size:14px;font-weight:700;color:#f0e8e8;">Recent Matches</div>
+        <div style="width:4px;height:16px;background:#e91e8c;border-radius:2px;flex-shrink:0;"></div>
+        <div style="font-size:14px;font-weight:700;color:#f0f0f5;">Recent Matches</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:4px;">
         {recent_html}
@@ -837,7 +839,7 @@ body {{ width:1060px; background:var(--bg); padding:0; {bg_body_extra} }}
 
     <!-- Branding -->
     <div style="text-align:right;padding:2px 2px 0;">
-      <span style="font-size:12px;font-weight:900;color:rgba(180,0,0,.22);letter-spacing:1px;">ACTUAL FACEIT</span>
+      <span style="font-size:12px;font-weight:900;color:rgba(233,30,140,.30);letter-spacing:1px;">ACTUAL FACEIT</span>
     </div>
 
   </div>
@@ -876,8 +878,8 @@ def leaderboard_html(players: list, title: str = "ЛУЧШИЕ ИГРОКИ", av
         lv_clr = LEVEL_COLORS.get(level_p, "#787878")
         rank_clr = {1: "var(--gold)", 2: "var(--silver)", 3: "var(--bronze)"}.get(rank, "var(--gray)")
         row_bg = rank_bgs.get(rank, "transparent" if i % 2 == 0 else "rgba(24,20,22,.6)")
-        wr_clr = "#2ecc71" if wr >= 60 else ("#f1c40f" if wr >= 50 else "#c82828")
-        kd_clr = "#2ecc71" if kd_p >= 1.0 else "#c82828"
+        wr_clr = "#2ecc71" if wr >= 60 else ("#f1c40f" if wr >= 50 else "#e91e8c")
+        kd_clr = "#2ecc71" if kd_p >= 1.0 else "#e91e8c"
 
         av_bytes = avatars.get(uid)
         if av_bytes:
@@ -905,7 +907,7 @@ def leaderboard_html(players: list, title: str = "ЛУЧШИЕ ИГРОКИ", av
             </div>
           </td>
           <td style="padding:8px 14px;width:100px;">
-            <div style="font-size:11px;color:var(--gray);"><span style="color:#2ecc71;">W{wins_p}</span> <span style="color:#c82828;">L{losses_p}</span></div>
+            <div style="font-size:11px;color:var(--gray);"><span style="color:#2ecc71;">W{wins_p}</span> <span style="color:#e91e8c;">L{losses_p}</span></div>
             <div style="font-size:18px;font-weight:700;">{gm}</div>
           </td>
           <td style="padding:8px 14px;width:76px;font-size:18px;font-weight:700;color:{wr_clr};">{wr}%</td>
@@ -923,7 +925,7 @@ def leaderboard_html(players: list, title: str = "ЛУЧШИЕ ИГРОКИ", av
 body {{ width:1080px; background:var(--bg); padding:0; }}
 .lb-header {{
   position:relative;padding:24px 32px 20px;overflow:hidden;
-  background:linear-gradient(135deg,#1a0c0e 0%,#0e0810 60%,#1a0810 100%);
+  background:linear-gradient(135deg,#0d0d14 0%,#0e0916 60%,#0d0d18 100%);
 }}
 .lb-header::before {{
   content:'';position:absolute;inset:0;
@@ -937,7 +939,7 @@ tbody tr {{ border-bottom:1px solid var(--card2); }}
 <div class="lb-header">
   <div style="position:relative;z-index:1;">
     <div style="font-size:54px;font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:14px;">
-      <span style="color:#d22864;">{w1}</span> <span style="color:#f0f0f2;">{w2}</span>
+      <span style="color:#e91e8c;">{w1}</span> <span style="color:#f0f0f2;">{w2}</span>
     </div>
     <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;
                 padding:5px 14px;display:inline-flex;align-items:center;gap:7px;">
@@ -1000,13 +1002,13 @@ def match_result_html(
         prat   = round(pkd * 1.0, 2)
         lv_c   = LEVEL_COLORS.get(plv, "#787878")
         lv_b   = _hex_badge_svg(plv, 26)
-        kd_c   = "#2ecc71" if pkd >= 1.0 else "#c82828"
+        kd_c   = "#2ecc71" if pkd >= 1.0 else "#e91e8c"
         uid    = p.get("uid", p.get("user_id", row_idx))
         av_b   = avatars.get(uid)
         elo_delta = p.get("elo_delta", 0)
         delta_str = ""
         if elo_delta:
-            dc = "#2ecc71" if elo_delta > 0 else "#c82828"
+            dc = "#2ecc71" if elo_delta > 0 else "#e91e8c"
             delta_str = f'<span style="font-size:9px;color:{dc};display:block;">{"+" if elo_delta>0 else ""}{elo_delta}</span>'
 
         if av_b:
@@ -1034,7 +1036,7 @@ def match_result_html(
                 </div>
               </td>
               <td style="padding:7px 8px;text-align:center;font-size:14px;font-weight:700;">{pk}</td>
-              <td style="padding:7px 8px;text-align:center;font-size:14px;color:#d22864;">{pd}</td>
+              <td style="padding:7px 8px;text-align:center;font-size:14px;color:#e91e8c;">{pd}</td>
               <td style="padding:7px 8px;text-align:center;font-size:13px;color:var(--gray);">{pkd:.2f}</td>
               <td style="padding:7px 8px;text-align:center;font-size:13px;color:var(--gray);">{pimp:.2f}</td>
               <td style="padding:7px 14px 7px 8px;text-align:center;font-size:14px;font-weight:700;color:{kd_c};">{prat:.2f}</td>
@@ -1045,7 +1047,7 @@ def match_result_html(
               <td style="padding:7px 14px 7px 8px;text-align:center;font-size:14px;font-weight:700;color:{kd_c};">{prat:.2f}</td>
               <td style="padding:7px 8px;text-align:center;font-size:13px;color:var(--gray);">{pimp:.2f}</td>
               <td style="padding:7px 8px;text-align:center;font-size:13px;color:var(--gray);">{pkd:.2f}</td>
-              <td style="padding:7px 8px;text-align:center;font-size:14px;color:#d22864;">{pd}</td>
+              <td style="padding:7px 8px;text-align:center;font-size:14px;color:#e91e8c;">{pd}</td>
               <td style="padding:7px 8px;text-align:center;font-size:14px;font-weight:700;">{pk}</td>
               <td style="padding:7px 10px 7px 8px;">
                 <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;">
@@ -1061,8 +1063,8 @@ def match_result_html(
     ct_rows = "".join(player_row(p, True,  i) for i, p in enumerate(players_ct[:5]))
     t_rows  = "".join(player_row(p, False, i) for i, p in enumerate(players_t[:5]))
 
-    ct_border = "#2ecc71" if ct_win else "#c82828"
-    t_border  = "#c82828" if ct_win else "#2ecc71"
+    ct_border = "#2ecc71" if ct_win else "#e91e8c"
+    t_border  = "#e91e8c" if ct_win else "#2ecc71"
     ct_label  = "COUNTER TERRORISTS"
     t_label   = "TERRORISTS"
     ct_tag    = "✓ ПОБЕДА" if ct_win else ""
